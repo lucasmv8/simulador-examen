@@ -80,7 +80,7 @@ uv run python verify.py p2_03_plaga_huerto
 Para cada ejercicio comprueba:
 
 - la solución de referencia pasa el 100 % de los tests;
-- en la Parte 2, el código con bugs compila, se importa y falla varios tests, y cada bug por separado hace fallar al menos uno;
+- en la Parte 2, el código con bugs compila, se importa y no pasa ningún test (partes con nota 1.0), y cada bug por separado hace fallar al menos uno;
 - en la Parte 3, la plantilla vacía se importa y falla todos los tests.
 
 También revisa que ningún archivo contenga los nombres trampa del examen.

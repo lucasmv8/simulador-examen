@@ -33,7 +33,7 @@ def verificar_parte2(ejercicio_id, meta):
         "compila": compila(inicial),
         "importa": not r_inicial["error_importacion"],
         "inicial": f"{r_inicial['aprobados']}/{r_inicial['total']}",
-        "inicial_falla_varios": r_inicial["total"] - r_inicial["aprobados"] >= 2,
+        "inicial_falla_todos": r_inicial["aprobados"] == 0,
         "bugs": len(bugs),
         "bugs_detectados": 0,
         "bugs_sin_test": [],
@@ -45,7 +45,7 @@ def verificar_parte2(ejercicio_id, meta):
         else:
             fila["bugs_sin_test"].append(bug["buscar"])
     fila["ok_inicial"] = (
-        fila["compila"] and fila["importa"] and fila["inicial_falla_varios"]
+        fila["compila"] and fila["importa"] and fila["inicial_falla_todos"]
         and 2 <= len(bugs) <= 4 and not fila["bugs_sin_test"]
     )
     return fila

@@ -23,13 +23,19 @@ def test_03_calcular_multas__devueltos_no_pagan():
 
 
 def test_04_calcular_multas__vence_hoy_no_tiene_multa():
-    prestamos = [{"socio": "Ana Pérez", "libro": "Rayuela", "fecha_limite": "2024-05-15", "devuelto": "no"}]
-    assert calcular_multas(prestamos, "2024-05-15") == {}
+    prestamos = [
+        {"socio": "Ana Pérez", "libro": "Rayuela", "fecha_limite": "2024-05-15", "devuelto": "no"},
+        {"socio": "Luis Soto", "libro": "Martín Rivas", "fecha_limite": "2024-05-13", "devuelto": "no"},
+    ]
+    assert calcular_multas(prestamos, "2024-05-15") == {"Luis Soto": 1000}
 
 
-def test_05_calcular_multas__vence_en_el_futuro_no_tiene_multa():
-    prestamos = [{"socio": "Ana Pérez", "libro": "Rayuela", "fecha_limite": "2024-05-20", "devuelto": "no"}]
-    assert calcular_multas(prestamos, "2024-05-15") == {}
+def test_05_calcular_multas__vence_en_el_futuro_no_suma_al_socio():
+    prestamos = [
+        {"socio": "Ana Pérez", "libro": "Rayuela", "fecha_limite": "2024-05-20", "devuelto": "no"},
+        {"socio": "Ana Pérez", "libro": "Ficciones", "fecha_limite": "2024-05-11", "devuelto": "no"},
+    ]
+    assert calcular_multas(prestamos, "2024-05-15") == {"Ana Pérez": 2000}
 
 
 def test_06_calcular_multas__atraso_que_cruza_de_mes():
@@ -56,5 +62,6 @@ def test_09_socio_con_mayor_multa__empate_se_resuelve_alfabetico():
     assert socio_con_mayor_multa(multas) == "Ana Pérez"
 
 
-def test_10_socio_con_mayor_multa__dict_vacio():
+def test_10_socio_con_mayor_multa__dict_vacio_y_dos_socios():
     assert socio_con_mayor_multa({}) is None
+    assert socio_con_mayor_multa({"Bruno Díaz": 500, "Ana Pérez": 2000}) == "Ana Pérez"

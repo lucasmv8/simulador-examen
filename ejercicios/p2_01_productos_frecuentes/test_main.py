@@ -21,12 +21,14 @@ def test_04_productos_frecuentes__exactamente_el_minimo_cuenta():
     assert productos_frecuentes(ventas, 2) == ["goma"]
 
 
-def test_05_productos_frecuentes__lista_vacia():
+def test_05_productos_frecuentes__lista_vacia_y_un_solo_producto():
     assert productos_frecuentes([], 1) == []
+    assert productos_frecuentes(["sobre", "sobre"], 2) == ["sobre"]
 
 
-def test_06_productos_frecuentes__ninguno_cumple():
+def test_06_productos_frecuentes__ninguno_cumple_salvo_al_normalizar():
     assert productos_frecuentes(["goma", "regla"], 3) == []
+    assert productos_frecuentes(["goma ", " Goma", "GOMA", "regla"], 3) == ["goma"]
 
 
 def test_07_productos_frecuentes__orden_por_cantidad_descendente():

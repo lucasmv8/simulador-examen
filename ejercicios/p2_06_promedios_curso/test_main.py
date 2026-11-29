@@ -33,9 +33,9 @@ def test_04_resumen_curso__agrupa_nombres_con_espacios():
     notas = [
         {"alumno": "  Ignacio Fuentes", "nota": "6.0"},
         {"alumno": "Ignacio Fuentes ", "nota": "7.0"},
-        {"alumno": "Ignacio Fuentes", "nota": "5.0"},
+        {"alumno": "Ignacio Fuentes", "nota": "6.0"},
     ]
-    assert resumen_curso(notas)["alumnos"] == {"Ignacio Fuentes": {"promedio": 6.0, "estado": "aprobado"}}
+    assert resumen_curso(notas)["alumnos"] == {"Ignacio Fuentes": {"promedio": 6.3, "estado": "aprobado"}}
 
 
 def test_05_resumen_curso__promedio_exacto_4_aprueba():
@@ -80,8 +80,11 @@ def test_08_resumen_curso__porcentaje_por_alumnos_no_por_filas():
     }
 
 
-def test_09_resumen_curso__lista_vacia():
+def test_09_resumen_curso__lista_vacia_y_un_alumno_con_4():
     assert resumen_curso([]) == {"alumnos": {}, "resumen": {"aprobados": 0, "reprobados": 0, "pct_aprobacion": 0.0}}
+    assert resumen_curso([{"alumno": "Ana Pérez", "nota": "4.0"}])["resumen"] == {
+        "aprobados": 1, "reprobados": 0, "pct_aprobacion": 100.0,
+    }
 
 
 def test_10_resumen_curso__nota_4_justa_en_el_resumen():

@@ -15,8 +15,9 @@ def test_02_tarjetas_con_k_viajes__k_uno_todas_distintas():
     assert tarjetas_con_k_viajes(viajes, 1) == ["A12", "M4", "Z9"]
 
 
-def test_03_tarjetas_con_k_viajes__lista_vacia():
+def test_03_tarjetas_con_k_viajes__lista_vacia_y_una_tarjeta():
     assert tarjetas_con_k_viajes([], 1) == []
+    assert tarjetas_con_k_viajes(armar_viajes(["B07", "B07"]), 2) == ["B07"]
 
 
 def test_04_tarjetas_con_k_viajes__ninguna_tiene_k_viajes():

@@ -20,8 +20,8 @@ def test_03_distancias_desde__calles_inalcanzables():
 
 
 def test_04_distancias_desde__mas_columnas_que_filas():
-    mapa = [[".", ".", "#", ".", "."]]
-    assert distancias_desde(mapa, 0, 4) == [[-1, -1, -1, 1, 0]]
+    mapa = [[".", ".", "#", ".", "."], [".", ".", ".", ".", "#"]]
+    assert distancias_desde(mapa, 0, 4) == [[6, 5, -1, 1, 0], [5, 4, 3, 2, -1]]
 
 
 def test_05_distancias_desde__mas_filas_que_columnas():
