@@ -1,0 +1,18 @@
+{
+  "reservas": [
+    {"codigo": "R-001", "huesped": {"nombre": "Ana Rojas", "pais": "chile"}, "habitacion": 101, "check_in": "2024-07-10", "check_out": "2024-07-13", "estado": "confirmada", "pagos": [{"monto": 120000, "medio": "tarjeta"}]},
+    {"codigo": "R-002", "huesped": {"nombre": " John Smith ", "pais": "USA"}, "habitacion": 201, "check_in": "2024-07-11", "check_out": "2024-07-15", "estado": " Confirmada", "pagos": [{"monto": 100000, "medio": "tarjeta"}, {"monto": 50000, "medio": "efectivo"}]},
+    {"codigo": "R-003", "huesped": {"nombre": "Carla Díaz", "pais": "Chile "}, "habitacion": 301, "check_in": "2024-07-12", "check_out": "2024-07-14", "estado": "cancelada", "pagos": []},
+    {"codigo": "R-004", "huesped": {"nombre": "Pedro Soto", "pais": "CHILE"}, "habitacion": 102, "check_in": "2024-07-30", "check_out": "2024-08-02", "estado": "confirmada", "pagos": []},
+    {"codigo": "R-005", "huesped": {"nombre": "Lucía Fernández", "pais": "Argentina"}, "habitacion": 202, "check_in": "2024-07-15", "check_out": "2024-07-20", "estado": "CONFIRMADA", "pagos": [{"monto": 325000, "medio": "transferencia"}]},
+    {"codigo": "R-006", "huesped": {"nombre": "Marco Rossi", "pais": "italia"}, "habitacion": 301, "check_in": "2024-07-20", "check_out": "2024-07-23", "estado": "confirmada", "pagos": [{"monto": 200000, "medio": "tarjeta"}]},
+    {"codigo": "R-007", "huesped": {"nombre": "Sofía Muñoz", "pais": "chile"}, "habitacion": 201, "check_in": "2024-07-18", "check_out": "2024-07-20", "estado": "cancelada ", "pagos": [{"monto": 30000, "medio": "tarjeta"}]},
+    {"codigo": "R-008", "huesped": {"nombre": "Diego Torres", "pais": " Perú"}, "habitacion": 101, "check_in": "2024-07-21", "check_out": "2024-07-22", "estado": "confirmada", "pagos": [{"monto": 20000, "medio": "efectivo"}]},
+    {"codigo": "R-009", "huesped": {"nombre": "Emma Brown", "pais": "usa "}, "habitacion": 202, "check_in": "2024-07-25", "check_out": "2024-07-27", "estado": "Confirmada", "pagos": []},
+    {"codigo": "R-010", "huesped": {"nombre": "Javier Pérez", "pais": "Chile"}, "habitacion": 102, "check_in": "2024-07-05", "check_out": "2024-07-09", "estado": "confirmada", "pagos": [{"monto": 80000, "medio": "tarjeta"}, {"monto": 80000, "medio": "tarjeta"}]},
+    {"codigo": "R-011", "huesped": {"nombre": "Camila Vega", "pais": "argentina"}, "habitacion": 301, "check_in": "2024-07-01", "check_out": "2024-07-02", "estado": "confirmada", "pagos": [{"monto": 60000, "medio": "tarjeta"}]},
+    {"codigo": "R-012", "huesped": {"nombre": "Tomás Herrera", "pais": "CHILE "}, "habitacion": 201, "check_in": "2024-07-27", "check_out": "2024-07-31", "estado": "pendiente", "pagos": []},
+    {"codigo": "R-013", "huesped": {"nombre": "Bruno Silva", "pais": "Brasil"}, "habitacion": 202, "check_in": "2024-07-08", "check_out": "2024-07-10", "estado": " confirmada ", "pagos": [{"monto": 40000, "medio": "tarjeta"}]},
+    {"codigo": "R-014", "huesped": {"nombre": "Isabel Castro", "pais": "chile"}, "habitacion": 101, "check_in": "2024-07-14", "check_out": "2024-07-16", "estado": "confirmada", "pagos": [{"monto": 50000, "medio": "efectivo"}]}
+  ]
+}

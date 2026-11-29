@@ -1,0 +1,17 @@
+[
+  {
+    "buscar": "sumas[alumno] / cantidades[alumno]",
+    "reemplazar": "sumas[alumno] // cantidades[alumno]",
+    "descripcion": "// es división entera (redondea hacia abajo): un promedio de 5.5 queda en 5.0."
+  },
+  {
+    "buscar": "if promedio >= 4.0:",
+    "reemplazar": "if promedio > 4.0:",
+    "descripcion": "'4.0 o más' es >= 4.0. Con > 4.0 un alumno con promedio exactamente 4.0 queda reprobado."
+  },
+  {
+    "buscar": "aprobados / len(alumnos) * 100",
+    "reemplazar": "aprobados / len(notas) * 100",
+    "descripcion": "len(notas) cuenta filas (una por nota), no alumnos. Si un alumno tiene varias notas, el porcentaje queda más bajo de lo que es."
+  }
+]

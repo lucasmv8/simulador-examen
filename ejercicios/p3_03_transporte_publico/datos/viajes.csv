@@ -1,0 +1,21 @@
+id_viaje,tarjeta,fecha_hora,estacion_origen,estacion_destino,tarifa,tipo_tarjeta
+1,T100,2024-09-02 07:45,Los Héroes,Baquedano,830,ADULTO
+2,T200,2024-09-02 08:10,baquedano,Tobalaba,250,ESTUDIANTE
+3,T100,2024-09-02 18:30,Baquedano,Los Héroes,830,ADULTO
+4,T300,2024-09-02 06:50,La Cisterna,Franklin,640,ADULTO
+5,T400,2024-09-02 09:00,Quinta Normal,Los Héroes,410,ADULTO MAYOR
+6,T200,2024-09-02 17:59,Tobalaba,baquedano,250,ESTUDIANTE
+7,T500,2024-09-03 19:15,  LOS HÉROES  ,Franklin,830,ADULTO
+8,T300,2024-09-03 20:00,Franklin,La Cisterna,640,ADULTO
+9,T100,2024-09-03 12:30,Plaza de Maipú,Los Héroes,710,ADULTO
+10,T600,2024-09-03 07:05,Ñuble,Baquedano,830,ADULTO
+11,T400,2024-09-03 16:40,quinta normal,Baquedano,410,ADULTO MAYOR
+12,T200,2024-09-03 23:10,Baquedano,Tobalaba,250,ESTUDIANTE
+13,T500,2024-09-04 08:59,La Cisterna,Los Héroes,830,ADULTO
+14,T700,2024-09-04 05:30,Plaza de Maipú,Ñuble,640,ADULTO
+15,T300,2024-09-04 19:59,Tobalaba,Baquedano,830,ADULTO
+16,T100,2024-09-04 21:00,Los Héroes,Plaza de Maipú,640,ADULTO
+17,T600,2024-09-04 10:15,ñuble,Franklin,710,ADULTO
+18,T500,2024-09-05 18:00,Franklin,La Cisterna,830,ADULTO
+19,T800,2024-09-05 14:20,Baquedano ,Los Héroes,710,ADULTO
+20,T200,2024-09-05 07:30,Tobalaba,Los Héroes,250,ESTUDIANTE

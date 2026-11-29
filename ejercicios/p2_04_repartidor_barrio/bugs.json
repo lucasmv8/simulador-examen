@@ -1,0 +1,17 @@
+[
+  {
+    "buscar": "distancia = [[-1] * columnas for _ in range(filas)]",
+    "reemplazar": "distancia = [[-1] * columnas] * filas",
+    "descripcion": "[[-1] * columnas] * filas repite la MISMA lista en todas las filas: al escribir distancia[f][c] se escribe esa columna en todas las filas a la vez."
+  },
+  {
+    "buscar": "pendientes.pop(0)",
+    "reemplazar": "pendientes.pop()",
+    "descripcion": "pop() saca el último agregado (pila), no el primero (cola). El recorrido deja de ser BFS y una calle puede recibir una distancia más larga que la mínima."
+  },
+  {
+    "buscar": "if 0 <= d <= maximo:",
+    "reemplazar": "if d <= maximo:",
+    "descripcion": "Sin el 0 <= d, los pedidos inalcanzables (distancia -1) cumplen -1 <= maximo y se cuentan como en rango."
+  }
+]

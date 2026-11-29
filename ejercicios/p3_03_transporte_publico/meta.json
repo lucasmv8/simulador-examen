@@ -1,0 +1,15 @@
+{
+  "id": "p3_03_transporte_publico",
+  "titulo": "Viajes en la red de metro",
+  "parte": 3,
+  "dificultad": "media",
+  "tema": "CSV + JSON anidado: limpiar, cruzar por estación, resumir por línea y ranking",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 15,
+  "funciones": ["cargar_viajes", "cargar_estaciones", "limpiar_viajes", "viajes_por_estacion", "resumen_por_linea", "tarjetas_frecuentes"],
+  "pistas": [
+    "Dónde mirar: cargar_estaciones necesita dos for anidados (líneas y, dentro, estaciones), porque la línea está un nivel más arriba que el nombre. viajes_por_estacion es el patrón 'crear una vez + acumular siempre' sobre origen_key. En resumen_por_linea, la estación top sale de un dict auxiliar {estacion: total_viajes} por línea.",
+    "Conceptos: tarifa y hora llegan como str; la hora se puede sacar con slicing de fecha_hora. En el JSON la línea está un nivel más arriba que el nombre de la estación: necesitas dos for anidados. El cruce solo calza si normalizas los dos lados igual, y lo que no calza lleva un valor por defecto. El porcentaje se calcula con las sumas de la línea. El ranking necesita una tupla en key, sin reverse=True.",
+    "Casi la respuesta: hora = int(fecha_hora[11:13]); ranking con sorted(..., key=lambda t: (-t[\"viajes\"], t[\"tarjeta\"])). for linea in red[\"lineas\"]: for est in linea[\"estaciones\"]: estaciones[est[\"nombre\"].strip().lower()] = {\"linea\": linea[\"linea\"], \"comuna\": est[\"comuna\"]}. Periodo: if 7 <= h <= 8 or 18 <= h <= 19 → PUNTA; elif 9 <= h <= 17 → VALLE; else BAJO. Estación top: min(conteo.items(), key=lambda par: (-par[1], par[0]))[0]."
+  ]
+}

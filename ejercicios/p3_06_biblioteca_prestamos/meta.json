@@ -1,0 +1,15 @@
+{
+  "id": "p3_06_biblioteca_prestamos",
+  "titulo": "Préstamos de una biblioteca universitaria",
+  "parte": 3,
+  "dificultad": "difícil",
+  "tema": "CSV + JSON: fechas DD/MM/AAAA, cruce por RUT normalizado, resúmenes y ranking",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 15,
+  "funciones": ["cargar_prestamos", "cargar_socios", "limpiar_prestamos", "resumen_por_socio", "resumen_por_categoria", "ranking_atrasos"],
+  "pistas": [
+    "Dónde mirar: cargar_prestamos es una línea con leer_csv. cargar_socios recorre leer_json(ruta)[\"socios\"] (la lista está DENTRO de la clave \"socios\"). limpiar_prestamos calcula dias con dos fechas de datetime; resumen_por_socio es el patrón 'crear una vez + acumular siempre'; en resumen_por_categoria el título top sale de un dict auxiliar {titulo: veces} por categoría.",
+    "Conceptos: compara cómo viene escrito el RUT en cada fuente (puntos, k minúscula, espacios) y normaliza los dos lados igual. Restar dos fechas con datetime da un intervalo del que sacas los días; no restes a mano (meses distintos, 2024 bisiesto). ¿Qué valor tiene en un if un string vacío? En pct_atraso mira el ejemplo del enunciado: ¿cuántos préstamos hay en el denominador y cuál de ellos es PENDIENTE? El ranking necesita desempate alfabético sin reverse=True.",
+    "Casi la respuesta: rut.strip().replace(\".\", \"\").upper(); ranking con sorted(..., key=lambda x: (-x[\"graves\"], x[\"nombre\"])). dias = (fin - datetime.strptime(p[\"fecha_prestamo\"], FORMATO_FECHA)).days, con fin = la devolución si existe y si no la fecha_corte; socio = socios.get(clave, {\"nombre\": DESCONOCIDO, \"tipo\": DESCONOCIDO}); pct_atraso cuenta TODOS los préstamos de la categoría (también los pendientes) con atraso != \"A_TIEMPO\"; titulo_top = min(titulos.items(), key=lambda par: (-par[1], par[0]))[0]."
+  ]
+}

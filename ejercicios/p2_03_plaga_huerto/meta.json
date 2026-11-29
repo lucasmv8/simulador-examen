@@ -1,0 +1,15 @@
+{
+  "id": "p2_03_plaga_huerto",
+  "titulo": "Plaga en el huerto",
+  "parte": 2,
+  "dificultad": "media",
+  "tema": "Grillas y vecinos (tipo buscaminas)",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 10,
+  "funciones": ["avanzar_un_dia", "simular"],
+  "pistas": [
+    "Dónde mirar: hay tres zonas sospechosas en avanzar_un_dia (cómo se calcula el número de columnas, cómo se crea la matriz nueva y la condición de contagio) y una en simular (el for de los días). contar_vecinas_con_plaga está bien.",
+    "Conceptos: (1) len(matriz) vs len(matriz[0]); (2) asignar una lista a otra variable NO la copia; (3) '2 o más' en código; (4) cuántas vueltas da range(a, b). Traza el test 2 a mano: ¿qué pasa con la celda (1,2) si los contagios se leen mientras se escriben?",
+    "Casi la respuesta: columnas = len(huerto[0]); la matriz nueva debe ser una copia fila por fila ([fila[:] for fila in huerto]); la condición es >= 2; range(dias) da exactamente dias vueltas."
+  ]
+}

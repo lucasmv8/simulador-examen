@@ -1,0 +1,15 @@
+{
+  "id": "p2_02_tarjetas_k_viajes",
+  "titulo": "Tarjetas con k viajes",
+  "parte": 2,
+  "dificultad": "fácil",
+  "tema": "Conteo con dict, duplicados y orden (tipo frecuencia exacta)",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 10,
+  "funciones": ["tarjetas_con_k_viajes"],
+  "pistas": [
+    "Dónde mirar: hay tres zonas sospechosas: el valor por defecto con que se cuenta cada tarjeta, el range del for que elimina duplicados y las dos últimas líneas de la función.",
+    "Conceptos: (1) qué valor devuelve d.get(clave, x) cuando la clave todavía no existe; (2) cuál es el último índice válido de una lista de largo n; (3) qué devuelve lista.sort(). Lee el tipo de error del log: IndexError y 'NoneType' apuntan a líneas distintas.",
+    "Casi la respuesta: cuenta con conteo.get(tarjeta, 0) + 1; recorre con range(len(candidatas)); ordena con resultado.sort() en una línea y en la siguiente haz return resultado."
+  ]
+}

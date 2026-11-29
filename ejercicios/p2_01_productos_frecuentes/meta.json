@@ -1,0 +1,15 @@
+{
+  "id": "p2_01_productos_frecuentes",
+  "titulo": "Productos más vendidos",
+  "parte": 2,
+  "dificultad": "fácil",
+  "tema": "Conteo con dict, filtrado y orden con desempate",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 10,
+  "funciones": ["productos_frecuentes"],
+  "pistas": [
+    "Dónde mirar: hay tres zonas sospechosas, una en cada etapa de la función: cómo se normaliza cada venta antes de contar, la condición que decide qué productos se quedan y la key del sorted.",
+    "Conceptos: (1) qué deja igual .lower() y qué saca .strip(); (2) 'al menos minimo' en código; (3) qué hace reverse=True con una tupla (cantidad, nombre): invierte las dos partes, no solo la primera. Traza el test 3 a mano: tres productos con cantidad 2, ¿en qué orden salen?",
+    "Casi la respuesta: normaliza con venta.strip().lower(); la condición es cantidad >= minimo; para cantidad descendente y nombre ascendente usa key=lambda par: (-par[1], par[0]) sin reverse."
+  ]
+}

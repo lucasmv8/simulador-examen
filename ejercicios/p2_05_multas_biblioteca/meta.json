@@ -1,0 +1,15 @@
+{
+  "id": "p2_05_multas_biblioteca",
+  "titulo": "Multas de la biblioteca",
+  "parte": 2,
+  "dificultad": "media",
+  "tema": "Fechas con datetime, acumulación en dict y máximo con desempate",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 10,
+  "funciones": ["calcular_multas", "socio_con_mayor_multa"],
+  "pistas": [
+    "Dónde mirar: en calcular_multas hay tres zonas sospechosas (la condición que salta préstamos, la resta de fechas y la línea que guarda la multa); en socio_con_mayor_multa, la forma de elegir al ganador. La conversión con strptime está bien.",
+    "Conceptos: (1) qué préstamos deben saltarse con continue; (2) el signo de fecha_a - fecha_b: ¿cuál es la más nueva cuando hay atraso?; (3) asignar vs acumular en un dict; (4) qué compara max cuando le pasas un dict. Traza el test 2 a mano: Ana tiene dos préstamos atrasados, ¿cuánto vale multas['Ana Pérez'] después de cada vuelta?",
+    "Casi la respuesta: el continue va con devuelto == \"si\"; los días de atraso son (hoy - limite).days; acumula con multas.get(socio, 0) + dias * MULTA_POR_DIA; para el ganador ordena multas.items() con key=lambda par: (-par[1], par[0]) y toma el primer nombre."
+  ]
+}

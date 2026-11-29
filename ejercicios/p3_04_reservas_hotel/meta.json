@@ -1,0 +1,15 @@
+{
+  "id": "p3_04_reservas_hotel",
+  "titulo": "Reservas de un hotel boutique",
+  "parte": 3,
+  "dificultad": "media",
+  "tema": "JSON + CSV: filtrar, cruzar con fechas, resumir y ranking",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 16,
+  "funciones": ["cargar_reservas", "cargar_habitaciones", "reservas_confirmadas", "detalle_reservas", "ocupacion_por_tipo", "huespedes_por_pais", "ranking_deudores"],
+  "pistas": [
+    "Dónde mirar: cargar_reservas abre el JSON y entra a la clave \"reservas\". cargar_habitaciones arma {numero tal cual (str): {...}} con leer_csv. detalle_reservas es el corazón: por cada reserva busca su habitación, cuenta noches y suma pagos. ocupacion_por_tipo y huespedes_por_pais son el patrón 'crear una vez + acumular siempre'.",
+    "Conceptos: compara el tipo del número de habitación en el JSON y en el CSV; 101 y '101' no son la misma clave. Restar dos fechas con datetime da un intervalo del que sacas los días; no restes días del mes a mano (hay estadías que cruzan de mes, de año y por el 29 de febrero). Estado y país vienen con mayúsculas y espacios. El porcentaje usa el total de noches de TODOS los tipos. El ranking necesita desempate alfabético sin reverse=True.",
+    "Casi la respuesta: ranking con sorted(..., key=lambda d: (-d[\"saldo\"], d[\"huesped\"])); estado.strip().lower() == \"confirmada\". noches = (datetime.strptime(r[\"check_out\"], FORMATO_FECHA) - datetime.strptime(r[\"check_in\"], FORMATO_FECHA)).days; numero = str(r[\"habitacion\"]); pagado = sum(p[\"monto\"] for p in r[\"pagos\"]) (con lista vacía da 0); pct_noches = round(noches_tipo / noches_totales * 100, 2) en una segunda vuelta después de acumular."
+  ]
+}

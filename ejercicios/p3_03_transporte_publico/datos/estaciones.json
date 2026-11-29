@@ -1,0 +1,27 @@
+{
+  "red": "Metro de ejemplo",
+  "lineas": [
+    {
+      "linea": "L1",
+      "estaciones": [
+        {"nombre": "Los Héroes", "comuna": "Santiago"},
+        {"nombre": "Baquedano", "comuna": "Providencia"},
+        {"nombre": "TOBALABA ", "comuna": "Providencia"}
+      ]
+    },
+    {
+      "linea": "L2",
+      "estaciones": [
+        {"nombre": "La Cisterna", "comuna": "La Cisterna"},
+        {"nombre": "Franklin", "comuna": "Santiago"}
+      ]
+    },
+    {
+      "linea": "L5",
+      "estaciones": [
+        {"nombre": "Plaza de Maipú", "comuna": "Maipú"},
+        {"nombre": " Ñuble", "comuna": "Ñuñoa"}
+      ]
+    }
+  ]
+}

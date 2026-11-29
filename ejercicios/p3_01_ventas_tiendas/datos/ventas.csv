@@ -1,0 +1,17 @@
+Fecha,Hora,Zona,Tienda,Producto,Cantidad,Precio_unitario,Canal
+2024-03-01,9,C,Providencia,Cuaderno,3,1500,TIENDA
+2024-03-01,13,C, Providencia ,Mochila,1,25000,ONLINE
+2024-03-01,19,C,Ñuñoa,Lápiz,10,300,TIENDA
+2024-03-02,12,N,Antofagasta Centro,Mochila,2,25000,TIENDA
+2024-03-02,18,N,Antofagasta Centro,Cuaderno,4,1500,ONLINE
+2024-03-02,17,S,Concepción,Calculadora,1,12000,TIENDA
+2024-03-03,10,S,Temuco ,Lápiz,20,300,ONLINE
+2024-03-03,22,C,Ñuñoa ,Mochila,1,25000,ONLINE
+2024-03-03,15,N,Mall Plaza Norte,Calculadora,2,12000,TIENDA
+2024-03-04,9,S,Concepción,Cuaderno,2,1500,ONLINE
+2024-03-04,21,N,Mall Plaza Norte,Lápiz,5,300,ONLINE
+2024-03-04,14,C,Providencia,Calculadora,1,12000,TIENDA
+2024-03-05,11,S,Temuco,Mochila,1,25000,TIENDA
+2024-03-05,20,C,Ñuñoa,Cuaderno,6,1500,TIENDA
+2024-03-05,16,S,Concepción,Mochila,1,25000,ONLINE
+2024-03-06,12,N,Antofagasta Centro,Lápiz,10,300,TIENDA

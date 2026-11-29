@@ -1,0 +1,15 @@
+{
+  "id": "p3_05_campeonato",
+  "titulo": "Tabla de un campeonato de fútbol",
+  "parte": 3,
+  "dificultad": "media",
+  "tema": "CSV + JSON: limpiar, tabla de posiciones, ranking con desempates y resumen por ciudad",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 14,
+  "funciones": ["cargar_partidos", "limpiar_partidos", "tabla_posiciones", "ranking", "resumen_por_ciudad"],
+  "pistas": [
+    "Dónde mirar: cargar_partidos es una línea con leer_csv. tabla_posiciones es el patrón 'crear una vez + acumular siempre', pero cada partido suma DOS veces: una para el local y otra para la visita (conviene una función auxiliar registrar(tabla, clave, nombre, gf, gc)). En resumen_por_ciudad, el líder sale de un dict auxiliar {equipo: puntos} por ciudad.",
+    "Conceptos: los goles llegan como str, y entre strings '10' < '9'. La clave del dict es el nombre normalizado, pero el nombre visible es el de la PRIMERA aparición: crea la entrada una vez y no la pises. El cruce con el JSON normaliza los dos lados y lo que no calza lleva un valor por defecto. Para ordenar con varios criterios, piensa en una tupla con un criterio por posición.",
+    "Casi la respuesta: sorted(tabla.values(), key=lambda f: (-f[\"puntos\"], -f[\"dg\"], -f[\"gf\"], f[\"equipo\"])); posicion con enumerate(ordenados, start=1); ciudad_por_equipo = {e[\"nombre\"].strip().lower(): e[\"ciudad\"] for e in equipos}; líder = min(puntos.items(), key=lambda par: (-par[1], par[0]))[0]."
+  ]
+}

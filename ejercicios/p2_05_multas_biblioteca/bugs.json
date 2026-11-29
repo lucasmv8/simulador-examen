@@ -1,0 +1,22 @@
+[
+  {
+    "buscar": "if prestamo[\"devuelto\"] == \"si\":",
+    "reemplazar": "if prestamo[\"devuelto\"] == \"no\":",
+    "descripcion": "La condición del continue está invertida: se saltan los préstamos pendientes y se cobran los que ya fueron devueltos."
+  },
+  {
+    "buscar": "dias = (hoy - limite).days",
+    "reemplazar": "dias = (limite - hoy).days",
+    "descripcion": "Resta invertida: los días de atraso salen negativos (y nunca pasan el > 0), mientras que los préstamos que vencen en el futuro sí se multan."
+  },
+  {
+    "buscar": "multas[socio] = multas.get(socio, 0) + dias * MULTA_POR_DIA",
+    "reemplazar": "multas[socio] = dias * MULTA_POR_DIA",
+    "descripcion": "Asigna en vez de acumular: si un socio tiene varios préstamos atrasados, solo queda la multa del último."
+  },
+  {
+    "buscar": "ordenados = sorted(multas.items(), key=lambda par: (-par[1], par[0]))\n    return ordenados[0][0]",
+    "reemplazar": "return max(multas)",
+    "descripcion": "max sobre un dict compara las claves: devuelve el nombre alfabéticamente mayor, no el socio con la multa más alta."
+  }
+]

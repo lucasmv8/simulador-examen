@@ -1,0 +1,22 @@
+[
+  {
+    "buscar": "num_columnas = len(huerto[0])\n    nuevo =",
+    "reemplazar": "num_columnas = len(huerto)\n    nuevo =",
+    "descripcion": "len(huerto) es el número de filas, no de columnas: en matrices no cuadradas se recorren columnas de menos o se produce IndexError."
+  },
+  {
+    "buscar": "nuevo = [fila[:] for fila in huerto]",
+    "reemplazar": "nuevo = huerto",
+    "descripcion": "nuevo = huerto no copia: es la misma lista. Los contagios del día se leen mientras se escriben (deja de ser simultáneo) y además se modifica la matriz recibida."
+  },
+  {
+    "buscar": "contar_vecinas_con_plaga(huerto, f, c) >= 2",
+    "reemplazar": "contar_vecinas_con_plaga(huerto, f, c) > 2",
+    "descripcion": "'2 o más' es >= 2. Con > 2 una planta con exactamente dos vecinas con plaga no se contagia."
+  },
+  {
+    "buscar": "for _ in range(dias):",
+    "reemplazar": "for _ in range(1, dias):",
+    "descripcion": "range(1, dias) da dias - 1 vueltas: se simula un día menos."
+  }
+]

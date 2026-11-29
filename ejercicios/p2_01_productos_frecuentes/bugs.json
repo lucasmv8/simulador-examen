@@ -1,0 +1,17 @@
+[
+  {
+    "buscar": "producto = venta.strip().lower()",
+    "reemplazar": "producto = venta.lower()",
+    "descripcion": "Normalización incompleta: sin strip(), \" cuaderno\" y \"cuaderno \" quedan como productos distintos y el conteo se reparte."
+  },
+  {
+    "buscar": "if cantidad >= minimo:",
+    "reemplazar": "if cantidad > minimo:",
+    "descripcion": "'Al menos minimo veces' es >= minimo. Con > se descartan los productos que se vendieron exactamente minimo veces."
+  },
+  {
+    "buscar": "key=lambda par: (-par[1], par[0]))",
+    "reemplazar": "key=lambda par: (par[1], par[0]), reverse=True)",
+    "descripcion": "reverse=True invierte la tupla completa: la cantidad queda descendente, pero el desempate alfabético también se invierte (z antes que a)."
+  }
+]

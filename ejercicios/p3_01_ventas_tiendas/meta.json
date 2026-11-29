@@ -1,0 +1,15 @@
+{
+  "id": "p3_01_ventas_tiendas",
+  "titulo": "Ventas de una cadena de librerías",
+  "parte": 3,
+  "dificultad": "difícil",
+  "tema": "CSV + CSV: limpiar, consolidar, resumir y ranking",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 18,
+  "funciones": ["cargar_ventas", "cargar_tiendas", "limpiar_ventas", "consolidar_por_tienda", "resumen_por_zona", "ranking_venta_por_m2"],
+  "pistas": [
+    "Dónde mirar: cargar_ventas es una línea con leer_csv. cargar_tiendas suma nada: es un dict {nombre tal cual: int}. consolidar_por_tienda es el patrón 'crear una vez + acumular siempre'. En resumen_por_zona, la tienda líder sale de un dict auxiliar {nombre: monto} por zona.",
+    "Conceptos: todo lo del CSV llega como str, conviértelo antes de multiplicar o comparar. Un cruce entre dos fuentes solo calza si normalizas los DOS lados de la misma forma, y lo que no calza necesita un valor por defecto. El porcentaje se calcula con las sumas de la zona, no promediando porcentajes. Para ordenar 'mayor a menor y, en empate, alfabético' necesitas una tupla en key; piensa por qué reverse=True rompe el desempate.",
+    "Casi la respuesta: metros_norm = {n.strip().lower(): m for n, m in metros_por_tienda.items()}; líder = min(montos.items(), key=lambda par: (-par[1], par[0]))[0]; ranking: saltar metros2 == 0, venta_m2 = round(monto_total / metros2, 2), sorted(..., key=lambda t: (-t[\"venta_m2\"], t[\"tienda\"]))."
+  ]
+}

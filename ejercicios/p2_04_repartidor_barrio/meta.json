@@ -1,0 +1,15 @@
+{
+  "id": "p2_04_repartidor_barrio",
+  "titulo": "Repartidor del barrio",
+  "parte": 2,
+  "dificultad": "difícil",
+  "tema": "Grillas y recorrido BFS (pendientes + expansión, tipo buscaminas)",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 10,
+  "funciones": ["distancias_desde", "pedidos_en_rango"],
+  "pistas": [
+    "Dónde mirar: en distancias_desde, cómo se crea la matriz distancia y cómo se saca el siguiente elemento de pendientes; en pedidos_en_rango, la condición que decide si un pedido cuenta. DIRECCIONES y el chequeo de bordes están bien.",
+    "Conceptos: (1) qué hace [lista] * n con una lista adentro; (2) pop() vs pop(0): para que la distancia sea mínima hay que procesar las calles en el orden en que se descubrieron (cola), no la última descubierta (pila); (3) qué significa un -1 en la matriz de distancias. Traza a mano el 3x3 abierto desde (0, 0) y anota en qué orden salen las celdas de pendientes.",
+    "Casi la respuesta: la matriz se crea fila por fila con [[-1] * columnas for _ in range(filas)]; el siguiente pendiente es pendientes.pop(0); un pedido cuenta solo si 0 <= d <= maximo."
+  ]
+}

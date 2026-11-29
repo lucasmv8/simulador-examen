@@ -1,0 +1,10 @@
+{
+  "socios": [
+    {"rut": "12.345.678-9", "nombre": "Ana Rojas", "tipo": "ALUMNO", "fono": "+56911111111"},
+    {"rut": "9.876.543-K", "nombre": "Bruno Díaz", "tipo": "DOCENTE", "fono": "+56922222222"},
+    {"rut": "15.111.222-3", "nombre": "Carla Muñoz", "tipo": "ALUMNO", "fono": "+56933333333"},
+    {"rut": "7.654.321-0", "nombre": "Diego Soto", "tipo": "DOCENTE", "fono": "+56944444444"},
+    {"rut": "18.222.333-K", "nombre": "Elena Vera", "tipo": "ALUMNO", "fono": "+56955555555"},
+    {"rut": "11.000.111-5", "nombre": "Felipe Lagos", "tipo": "ALUMNO", "fono": "+56966666666"}
+  ]
+}

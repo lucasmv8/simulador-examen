@@ -1,0 +1,12 @@
+termino,tipo,peso
+rico,positivo,2
+excelente,positivo,3
+rápido,positivo,2
+amable,positivo,1
+caliente,positivo,1
+frío,negativo,2
+tarde,negativo,2
+malo,negativo,2
+pésimo,negativo,3
+lento,negativo,1
+normal,neutro,1

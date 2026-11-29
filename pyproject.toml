@@ -1,0 +1,13 @@
+[project]
+name = "simulador-examen"
+version = "0.1.0"
+description = "Simulador local de las Partes 2 y 3 del examen (estilo Coderbyte)"
+requires-python = "==3.11.*"
+dependencies = [
+    "flask>=3.0",
+    "pytest==9.1.1",
+    "pandas",
+]
+
+[tool.uv]
+package = false

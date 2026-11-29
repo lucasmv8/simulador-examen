@@ -1,0 +1,15 @@
+{
+  "id": "p2_06_promedios_curso",
+  "titulo": "Promedios del curso",
+  "parte": 2,
+  "dificultad": "media",
+  "tema": "Agrupar y acumular en diccionarios (notas por alumno)",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 10,
+  "funciones": ["resumen_curso"],
+  "pistas": [
+    "Dónde mirar: el primer for (normalizar y acumular) está bien. Revisa el segundo for (cómo se calcula el promedio y la condición de aprobación) y la línea del porcentaje de aprobación.",
+    "Conceptos: (1) / vs // en Python; (2) '4.0 o más' en código; (3) qué cuenta len(notas): ¿alumnos o filas? Traza a mano el test con tres alumnos y siete notas: ¿cuántos alumnos hay y cuántas filas?",
+    "Casi la respuesta: el promedio es round(suma / cantidad, 1) con /; aprueba con promedio >= 4.0; el porcentaje se divide por len(alumnos)."
+  ]
+}

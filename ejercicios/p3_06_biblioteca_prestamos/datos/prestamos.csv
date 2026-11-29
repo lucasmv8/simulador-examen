@@ -1,0 +1,19 @@
+id,rut_socio,titulo,categoria,fecha_prestamo,fecha_devolucion
+1,12345678-9,Cien años de soledad,Novela,01/03/2024,10/03/2024
+2,9876543-k,Breve historia del tiempo,CIENCIA ,05/02/2024,05/03/2024
+3,18222333-k,Rayuela, novela,01/02/2024,23/02/2024
+4,15111222-3,El origen de las especies,Ciencia,10/03/2024,24/03/2024
+5,7654321-0,Cien años de soledad,NOVELA,01/03/2024,16/03/2024
+6,12345678-9,La guerra del Pacífico,Historia,15/02/2024,07/03/2024
+7,20111222-4,Cosmos,ciencia,01/03/2024,
+8,9876543-k,Cosmos,Ciencia ,20/03/2024,
+9,12345678-9,Rayuela,novela,10/02/2024,05/03/2024
+10,15111222-3,Historia de Chile, HISTORIA,25/03/2024,
+11,7654321-0,Breve historia del tiempo,ciencia,12/03/2024,
+12,9876543-k,Historia de Chile,historia ,01/02/2024,28/02/2024
+13,18222333-k,Cien años de soledad,Novela ,18/03/2024,25/03/2024
+14,15111222-3,Cosmos,CIENCIA,01/02/2024,10/02/2024
+15, 7654321-0,Rayuela,NOVELA ,14/03/2024,
+16,12345678-9,La guerra del Pacífico,Historia,28/02/2024,02/03/2024
+17,18222333-k,El origen de las especies,ciencia ,20/03/2024,
+18,9876543-k,Rayuela, Novela,05/03/2024,12/03/2024

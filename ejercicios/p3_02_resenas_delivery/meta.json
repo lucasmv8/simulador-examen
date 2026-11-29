@@ -1,0 +1,15 @@
+{
+  "id": "p3_02_resenas_delivery",
+  "titulo": "Reseñas de una app de delivery",
+  "parte": 3,
+  "dificultad": "difícil",
+  "tema": "JSON anidado + CSV léxico: filtros, distribución horaria y sentimientos",
+  "archivo_alumno": "main_student.py",
+  "total_tests": 15,
+  "funciones": ["clientes_frecuentes", "entregas_rapidas", "detalle_entregas", "distribucion_por_hora", "clasificar_resenas", "palabras_frecuentes"],
+  "pistas": [
+    "Dónde mirar: abre el JSON con json.load y trabaja sobre la lista [\"data\"]; cada dato anidado se alcanza con corchetes encadenados (pedido[\"cliente\"][\"pedidos_previos\"], pedido[\"entrega\"][\"minutos\"]). Si un test falla con el formato correcto, el problema es de interpretación: relee el enunciado de esa función palabra por palabra.",
+    "Conceptos: '09' y '9' son strings distintos; ¿cómo quitas el cero a la izquierda? Las claves de salida deben ser string aunque el id del JSON sea int. 'buscar una palabra' no es lo mismo que 'buscar un substring': ¿'tarde' está dentro de 'tardes'? Mira qué hace el tipo neutro con su peso. Relee qué significa 'las condiciones anteriores' en detalle_entregas. El ranking necesita desempate alfabético sin reverse=True.",
+    "Casi la respuesta: hora = str(int(creado_en[11:13])); claves con str(pedido[\"id\"]); ranking con sorted(frecuencia.items(), key=lambda par: (-par[1], par[0])). detalle_entregas aplica los dos filtros a la vez (pedidos_previos >= 5 and estado == 'entregado' and minutos <= 30). Para tokenizar: texto = texto.lower(); for s in [',', '.', '!', '?']: texto = texto.replace(s, ''); palabras = texto.split(). Luego: if palabra in lexico: si tipo es 'positivo' suma peso, si es 'negativo' resta peso."
+  ]
+}

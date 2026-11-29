@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+progreso.json
+progreso.tmp
+.DS_Store

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de examen</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="barra">
+    <a href="#/" class="marca">Simulador · Partes 2 y 3</a>
+    <nav>
+      <a href="#/" data-nav="catalogo">Ejercicios</a>
+      <a href="#/sintaxis" data-nav="sintaxis">Resumen de sintaxis</a>
+    </nav>
+    <div class="examen-ctrl">
+      <a id="reloj" class="reloj oculto" title="Ir al ejercicio del examen"></a>
+      <button id="btn-examen" class="btn btn-sec">Iniciar modo examen</button>
+    </div>
+  </header>
+
+  <main id="vista-catalogo" class="vista"></main>
+
+  <main id="vista-sintaxis" class="vista oculto">
+    <div class="sintaxis-cab">
+      <h1>Resumen de sintaxis</h1>
+      <input id="buscar-sintaxis" type="search" placeholder="Buscar: sorted, items, strptime, KeyError…" autocomplete="off">
+    </div>
+    <div id="sintaxis-contenido"></div>
+  </main>
+
+  <main id="vista-ejercicio" class="vista oculto">
+    <section class="panel panel-enunciado">
+      <div class="panel-cab">
+        <a href="#/" class="volver" title="Volver al listado de ejercicios">← Volver</a>
+        <span id="ej-titulo"></span>
+        <span id="ej-badges"></span>
+      </div>
+      <div class="arbol" title="Los archivos de datos son de solo lectura. Los tests están ocultos, como en el examen.">
+        <div class="arbol-titulo">coderbyte-tests</div>
+        <ul id="arbol-archivos"></ul>
+      </div>
+      <div id="ej-enunciado" class="md"></div>
+      <div class="pistas solo-practica">
+        <div class="pistas-cab">
+          <strong>Pistas</strong>
+          <button id="btn-pista" class="btn btn-sec">Ver pista 1 de 3</button>
+        </div>
+        <ol id="lista-pistas"></ol>
+      </div>
+    </section>
+
+    <div class="divisor" data-divisor="izq"></div>
+
+    <section class="panel panel-codigo">
+      <div class="editor-col">
+        <div class="editor-cab">
+          <span id="archivo-actual">main_student.py</span>
+          <span id="estado-guardado" class="tenue"></span>
+        </div>
+        <div id="editor"></div>
+      </div>
+    </section>
+
+    <div class="divisor" data-divisor="der"></div>
+
+    <section class="panel panel-log">
+      <div class="acciones">
+        <button id="btn-correr" class="btn btn-pri">▶ Correr tests</button>
+        <button id="btn-reiniciar" class="btn btn-sec">Reiniciar código</button>
+        <button id="btn-solucion" class="btn btn-peligro solo-practica">Ver solución</button>
+        <button id="btn-entregar" class="btn btn-entregar oculto">Entregar examen</button>
+      </div>
+      <div id="banner-entrega" class="banner-entrega oculto"></div>
+      <details class="atajo tenue">
+        <summary>Atajos: ⌘ + Enter corre los tests</summary>
+        <ul class="lista-atajos">
+          <li><kbd>Tab</kbd> / <kbd>⇧ Tab</kbd> indenta o desindenta la selección</li>
+          <li><kbd>⌘ ]</kbd> / <kbd>⌘ [</kbd> mueve las líneas un nivel de indentación</li>
+          <li><kbd>⌫</kbd> en la indentación borra 4 espacios de una vez</li>
+          <li><kbd>⌥ ↑</kbd> / <kbd>⌥ ↓</kbd> sube o baja la línea</li>
+          <li><kbd>⌘ ⇧ D</kbd> duplica la línea · <kbd>⌘ ⇧ K</kbd> la borra</li>
+          <li><kbd>⌘ /</kbd> comenta o descomenta</li>
+          <li><kbd>⌘ D</kbd> selecciona la siguiente coincidencia (multicursor)</li>
+          <li><kbd>⌘ F</kbd> buscar · <kbd>⌘ ⌥ F</kbd> reemplazar</li>
+          <li><kbd>Ctrl Espacio</kbd> autocompleta con palabras del archivo</li>
+          <li>Clic en ▸ junto al número de línea pliega un bloque</li>
+        </ul>
+      </details>
+      <div id="resultado"><div class="vacio">Corre los tests para ver el log.</div></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal oculto">
+    <div class="modal-caja">
+      <div class="modal-cab">
+        <strong id="modal-titulo">Solución de referencia</strong>
+        <button id="modal-cerrar" class="btn btn-sec">Cerrar</button>
+      </div>
+      <div id="modal-cuerpo"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/indent-fold.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/search.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/anyword-hint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/keymap/sublime.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

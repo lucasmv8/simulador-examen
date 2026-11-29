@@ -1,0 +1,10 @@
+{
+  "equipos": [
+    {"nombre": "COLO COLO", "ciudad": "Santiago", "fundacion": 1925},
+    {"nombre": "universidad de chile ", "ciudad": "Santiago", "fundacion": 1927},
+    {"nombre": "Cobreloa", "ciudad": "Calama", "fundacion": 1977},
+    {"nombre": " everton", "ciudad": "Viña del Mar", "fundacion": 1909},
+    {"nombre": "HUACHIPATO", "ciudad": "Talcahuano", "fundacion": 1947},
+    {"nombre": "Palestino", "ciudad": "Santiago", "fundacion": 1920}
+  ]
+}

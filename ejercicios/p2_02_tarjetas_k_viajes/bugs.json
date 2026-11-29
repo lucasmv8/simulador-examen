@@ -1,0 +1,17 @@
+[
+  {
+    "buscar": "for i in range(len(candidatas)):",
+    "reemplazar": "for i in range(len(candidatas) + 1):",
+    "descripcion": "range(len(x) + 1) da un índice de más: en la última vuelta candidatas[i] se sale de la lista y lanza IndexError."
+  },
+  {
+    "buscar": "conteo.get(tarjeta, 0) + 1",
+    "reemplazar": "conteo.get(tarjeta, 1) + 1",
+    "descripcion": "El default de get es el valor cuando la clave no existe. Con 1, el primer viaje de cada tarjeta queda contado como 2: todas las tarjetas tienen un viaje de más."
+  },
+  {
+    "buscar": "resultado.sort()\n    return resultado",
+    "reemplazar": "return resultado.sort()",
+    "descripcion": "sort() ordena en el lugar y devuelve None, así que la función retorna None en vez de la lista."
+  }
+]
