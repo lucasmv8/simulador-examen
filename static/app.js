@@ -266,8 +266,7 @@ function renderTest(t, abierto) {
     const crudo = `<pre class="log">${escapar(t.detalle || t.mensaje)}</pre>`;
     if (amigable) {
       cuerpo.push(amigable);
-      cuerpo.push(`<details class="pytest-crudo solo-practica"><summary>Ver salida de pytest</summary>${crudo}</details>`);
-      cuerpo.push(`<div class="solo-examen">${crudo}</div>`);
+      cuerpo.push(`<details class="pytest-crudo"><summary>Ver salida de pytest</summary>${crudo}</details>`);
     } else {
       cuerpo.push(crudo);
     }

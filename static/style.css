@@ -184,7 +184,6 @@ details.log-completo summary { cursor: pointer; color: var(--tenue); margin-top:
 mark { background: var(--aviso); color: #000; border-radius: 2px; }
 
 body.examen .solo-practica { display: none !important; }
-body:not(.examen) .solo-examen { display: none !important; }
 
 .amigable { display: grid; gap: 8px; margin: 8px 0; font-size: 13px; min-width: 0; }
 .amigable .par { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; min-width: 0; }

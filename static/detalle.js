@@ -167,5 +167,5 @@ function detalleAmigable(t, lineaCodigo) {
   } else {
     return "";
   }
-  return `<div class="amigable solo-practica">${partes.join("")}</div>`;
+  return `<div class="amigable">${partes.join("")}</div>`;
 }

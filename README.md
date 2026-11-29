@@ -32,7 +32,7 @@ Opciones:
 - **Editor** con autocierre de paréntesis y comillas, indentación automática, guías de indentación, plegado de bloques, comentar con ⌘/, mover líneas con ⌥↑/↓, multicursor con ⌘D, buscar y reemplazar, y autocompletado con Ctrl+Espacio.
 - **Correr tests** (o Ctrl/⌘ + Enter) muestra:
   - qué test pasa o falla, con el tipo de error y la línea, que además se marca en el editor;
-  - para cada test que falla, una vista legible: qué se probó, con qué valores, y lo que obtuviste al lado de lo esperado (tablas por clave, grillas con las celdas distintas marcadas, avisos de tipo como `int` vs `str` o `None`). Si tu código lanza una excepción, cita la línea que la lanzó. En modo examen se oculta y queda solo la salida de pytest, como en Coderbyte;
+  - para cada test que falla, una vista legible: qué se probó, con qué valores, y lo que obtuviste al lado de lo esperado (tablas por clave, grillas con las celdas distintas marcadas, avisos de tipo como `int` vs `str` o `None`). Si tu código lanza una excepción, cita la línea que la lanzó. La salida cruda de pytest queda en «Ver salida de pytest»;
   - la salida de tus `print`;
   - los tests agrupados por función, con su conteo de aprobados;
   - la nota: `1.0 + aprobados/total × 6.0`;
