@@ -142,6 +142,15 @@ def _parsear_junit(ruta_xml):
     return tests
 
 
+def _leer_detalles(ruta):
+    if not ruta.exists():
+        return {}
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
 def ejecutar(ejercicio_id, codigo, archivo_tests=None):
     meta = cargar_meta(ejercicio_id)
     carpeta = EJERCICIOS / ejercicio_id
@@ -154,6 +163,7 @@ def ejecutar(ejercicio_id, codigo, archivo_tests=None):
             for archivo in datos.iterdir():
                 shutil.copy(archivo, tmp_path / archivo.name)
         shutil.copy(archivo_tests or (carpeta / "test_main.py"), tmp_path / "test_main.py")
+        shutil.copy(RAIZ / "detalle_tests.py", tmp_path / "conftest.py")
         comando = [
             sys.executable, "-m", "pytest", "test_main.py", "-vv", "-rA", "--tb=short",
             "-p", "no:cacheprovider", "--color=no",
@@ -171,6 +181,9 @@ def ejecutar(ejercicio_id, codigo, archivo_tests=None):
             log = salida + f"\n\n*** TIEMPO AGOTADO: la ejecución superó {TIMEOUT_SEGUNDOS} segundos. ¿Hay un while que nunca termina? ***"
             tiempo_agotado = True
         tests = [] if tiempo_agotado else _parsear_junit(tmp_path / "resultado.xml")
+        detalles = _leer_detalles(tmp_path / "detalles.json")
+        for t in tests:
+            t.update(detalles.get(t["nombre"], {}))
         for ruta_tmp in sorted({tmp, str(tmp_path.resolve())}, key=len, reverse=True):
             log = log.replace(ruta_tmp + "/", "")
             for t in tests:

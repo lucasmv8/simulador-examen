@@ -261,7 +261,16 @@ function renderTest(t, abierto) {
   const { numero, descripcion } = partesNombreTest(t.nombre);
   const cuerpo = [];
   if (!paso) {
-    cuerpo.push(`<pre class="log">${escapar(t.detalle || t.mensaje)}</pre>`);
+    const lineaCodigo = t.linea && t.linea <= docAlumno().lineCount() ? docAlumno().getLine(t.linea - 1) : "";
+    const amigable = detalleAmigable(t, lineaCodigo);
+    const crudo = `<pre class="log">${escapar(t.detalle || t.mensaje)}</pre>`;
+    if (amigable) {
+      cuerpo.push(amigable);
+      cuerpo.push(`<details class="pytest-crudo solo-practica"><summary>Ver salida de pytest</summary>${crudo}</details>`);
+      cuerpo.push(`<div class="solo-examen">${crudo}</div>`);
+    } else {
+      cuerpo.push(crudo);
+    }
     if (t.pistas.length) cuerpo.push(`<div class="solo-practica">${t.pistas.map((p) => `<div class="aviso pista-error">💡 ${escapar(p)}</div>`).join("")}</div>`);
   }
   if (t.salida) cuerpo.push(`<div class="etiqueta-salida">Salida (print)</div><pre class="log">${escapar(t.salida)}</pre>`);
@@ -315,7 +324,7 @@ function renderResultado(r) {
   }
   const primerFallo = r.tests.find((t) => t.estado !== "passed");
   const vista = estado.vistaLog;
-  const grupos = new Map(Object.keys(r.resumen_funciones).map((f) => [f, []]));
+  const grupos = new Map();
   for (const t of r.tests) {
     const { funcion } = partesNombreTest(t.nombre);
     if (!grupos.has(funcion)) grupos.set(funcion, []);

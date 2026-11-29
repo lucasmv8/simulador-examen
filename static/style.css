@@ -184,6 +184,31 @@ details.log-completo summary { cursor: pointer; color: var(--tenue); margin-top:
 mark { background: var(--aviso); color: #000; border-radius: 2px; }
 
 body.examen .solo-practica { display: none !important; }
+body:not(.examen) .solo-examen { display: none !important; }
+
+.amigable { display: grid; gap: 8px; margin: 8px 0; font-size: 13px; min-width: 0; }
+.amigable .par { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+.amigable .etq, .grillas .etq { color: var(--tenue); font-size: 12px; min-width: 64px; flex-shrink: 0; }
+.amigable code.valor { font-family: var(--mono); font-size: 12.5px; background: var(--codigo); border: 1px solid var(--borde); border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.amigable .variables { display: grid; gap: 6px; padding-bottom: 8px; border-bottom: 1px dashed var(--borde); }
+.nota-tipo { border-left: 3px solid var(--aviso); background: rgba(210, 153, 34, .1); padding: 6px 8px; border-radius: 4px; }
+.excepcion { border-left: 3px solid var(--mal); background: rgba(248, 81, 73, .1); padding: 6px 8px; border-radius: 4px; overflow-wrap: anywhere; }
+pre.linea-codigo { margin: 0; background: var(--codigo); border: 1px solid var(--borde); border-radius: 4px; padding: 6px 8px; font: 12.5px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.num-linea { color: var(--tenue); margin-right: 12px; }
+table.comparacion { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.comparacion th { text-align: left; font-weight: 500; color: var(--tenue); font-size: 12px; padding: 4px 6px; border-bottom: 1px solid var(--borde); }
+table.comparacion th:first-child { width: 28%; }
+table.comparacion td { padding: 5px 6px; border-bottom: 1px solid var(--borde); vertical-align: top; overflow-wrap: anywhere; }
+table.comparacion tr.mal td { background: rgba(248, 81, 73, .08); }
+table.comparacion tr.bien td { color: var(--tenue); }
+table.comparacion tr.bien code.valor { opacity: .7; }
+table.comparacion .ok { color: var(--ok); }
+.falta { color: var(--mal); font-style: italic; }
+.grillas { display: flex; gap: 16px; flex-wrap: wrap; }
+table.grilla { border-collapse: collapse; font: 12.5px var(--mono); }
+table.grilla td { border: 1px solid var(--borde); min-width: 24px; height: 22px; text-align: center; padding: 1px 5px; background: var(--codigo); }
+table.grilla td.distinta { background: rgba(248, 81, 73, .35); color: #fff; font-weight: 700; }
+details.pytest-crudo summary { cursor: pointer; color: var(--tenue); font-size: 12px; }
 body.examen .barra { border-bottom-color: var(--aviso); }
 
 @media (max-width: 900px) {
